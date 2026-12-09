@@ -3,9 +3,11 @@ import ApplicationLogo from '@/Components/ApplicationLogo';
 import Dropdown from '@/Components/Dropdown';
 import NavLink from '@/Components/NavLink';
 import ResponsiveNavLink from '@/Components/ResponsiveNavLink';
-import { Link } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 
 export default function Authenticated({ user, header, children }) {
+    const pageAuthUser = usePage().props?.auth?.user;
+    const currentUser = user ?? pageAuthUser;
     const [showingNavigationDropdown, setShowingNavigationDropdown] = useState(false);
 
     return (
@@ -46,7 +48,7 @@ export default function Authenticated({ user, header, children }) {
                                 </div>
 
                                 {/* Configuración */}
-                                {user && (
+                                {currentUser && (
                                     <Dropdown>
                                         <Dropdown.Trigger>
                                             <button
@@ -82,7 +84,7 @@ export default function Authenticated({ user, header, children }) {
                         </div>
 
                         {/* Botón de login y registro (si el usuario no está autenticado) */}
-                        {!user ? (
+                        {!currentUser ? (
                             <div className="hidden sm:flex sm:items-center sm:ms-6 space-x-4">
                                 <Link
                                     href={route('login')}
@@ -108,7 +110,7 @@ export default function Authenticated({ user, header, children }) {
                                                     type="button"
                                                     className="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-500 bg-white hover:text-gray-700 focus:outline-none transition ease-in-out duration-150"
                                                 >
-                                                    {user.name}
+                                                    {currentUser.name}
 
                                                     <svg
                                                         className="ms-2 -me-0.5 h-4 w-4"

@@ -11,6 +11,7 @@ use App\Http\Controllers\RoleController;
 Route::get('/', function() {
     return Inertia::render('Bienvenida');
 })->name('home');
+Route::redirect('/bienvenida', '/');
 
 // Ruta para inicio rápido
 Route::get('/inicio-rapido', function() {
@@ -80,7 +81,7 @@ Route::delete('archivos/{id}', [ArchivoController::class, 'delete'])->name('arch
 //     ]);
 // });
 
-Route::middleware(['auth:sanctum', config('jetstream.auth_session'), 'verified'])->group(function () {
+Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', function () {
         return Inertia::render('Dashboard');
     })->name('dashboard');

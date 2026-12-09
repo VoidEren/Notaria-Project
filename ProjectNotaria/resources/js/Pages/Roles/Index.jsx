@@ -1,12 +1,11 @@
 import React from 'react';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
-import { Head, Link, usePage } from '@inertiajs/react';
-import { Inertia } from '@inertiajs/inertia';
+import { Head, Link, router, usePage } from '@inertiajs/react';
 
 export default function Index({ auth, roles, success }) {
     const handleDelete = (id) => {
         if (confirm('¿Estás seguro de eliminar este rol?')) {
-            Inertia.delete(route('roles.destroy', id));
+            router.delete(route('roles.destroy', id));
         }
     };
 
